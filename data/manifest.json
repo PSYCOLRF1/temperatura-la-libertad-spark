@@ -1,0 +1,577 @@
+{
+  "dataset": "NASA POWER Daily Point",
+  "time_standard": "UTC",
+  "raw_sites": 6,
+  "normalized_sites": 5,
+  "data_period": [
+    "2015-01-01",
+    "2024-12-31"
+  ],
+  "normalization": "No se imputan faltantes. Se conservan todas las fechas y se dejan vacías las celdas inválidas.",
+  "normalized_path": "data/processed/weather_daily.csv",
+  "normalized_rows": 18265,
+  "normalized_sha256": "3e1bdfc3950101b52bc219fc5a44be7648e4d1c9f78ccaee96c5242248017ced",
+  "quality_totals": {
+    "tmax": {
+      "fill": 0,
+      "invalid": 0,
+      "inconsistent": 0
+    },
+    "tmin": {
+      "fill": 0,
+      "invalid": 0,
+      "inconsistent": 0
+    },
+    "precip": {
+      "fill": 0,
+      "invalid": 0,
+      "inconsistent": 0
+    },
+    "humidity": {
+      "fill": 0,
+      "invalid": 0,
+      "inconsistent": 0
+    },
+    "wind": {
+      "fill": 0,
+      "invalid": 0,
+      "inconsistent": 0
+    }
+  },
+  "sites": [
+    {
+      "site_id": "cascas",
+      "name": "Cascas",
+      "geographic_group": "interior",
+      "request_latitude": -7.479444,
+      "request_longitude": -78.819722,
+      "response_coordinates": [
+        -78.82,
+        -7.479,
+        1965.23
+      ],
+      "reference_native_grid_center_approx": [
+        -7.5,
+        -78.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-78.819722&latitude=-7.479444&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/cascas.json",
+      "raw_sha256": "3d9e53375597a1c19c35a100f3d82b5fdc61bec2f75da4e2802ac04cab501b50",
+      "raw_values_sha256": "213f099c42c4e4f9d118299d3d017b77fa48b4a46c6171d3c9fa811390f528a8",
+      "tmax_series_sha256": "e4c9c8fd01cb8b7d9547da6d7df42908f33c3249b0261861c773911b32902a55",
+      "included": true,
+      "excluded_duplicate_of": null,
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    },
+    {
+      "site_id": "chepen",
+      "name": "Chepén",
+      "geographic_group": "costa",
+      "request_latitude": -7.2275,
+      "request_longitude": -79.429444,
+      "response_coordinates": [
+        -79.429,
+        -7.228,
+        862.02
+      ],
+      "reference_native_grid_center_approx": [
+        -7.0,
+        -79.375
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-79.429444&latitude=-7.227500&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/chepen.json",
+      "raw_sha256": "bc23207f9c1ba9b62177d470dfc3b6405fff5e674025f1d8160f17234b3942f4",
+      "raw_values_sha256": "b75fb7708faf79c901cf3e414007bcf68ced115461ea8bf2bd63a1a1d9b9a197",
+      "tmax_series_sha256": "0f17e948689cc24300a30804b235eb29ea4c14222e8d0491eb5465c7603eae92",
+      "included": true,
+      "excluded_duplicate_of": null,
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    },
+    {
+      "site_id": "huamachuco",
+      "name": "Huamachuco",
+      "geographic_group": "interior",
+      "request_latitude": -7.811111,
+      "request_longitude": -78.046667,
+      "response_coordinates": [
+        -78.047,
+        -7.811,
+        3378.92
+      ],
+      "reference_native_grid_center_approx": [
+        -8.0,
+        -78.125
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-78.046667&latitude=-7.811111&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/huamachuco.json",
+      "raw_sha256": "44d3bd11586c3b7ed9499153f12b5a5fa146182b84ecf183ee674158d9ab9d18",
+      "raw_values_sha256": "432e021b68cd6c8befa9bb68f96c61632b38bb73ed2e3f890443fdb1cacf56a4",
+      "tmax_series_sha256": "ada9aacb723f7b94d868a3491cf13eaa55c9eb28d6cd6fb391b8f7c7e5d38805",
+      "included": true,
+      "excluded_duplicate_of": null,
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    },
+    {
+      "site_id": "otuzco",
+      "name": "Otuzco",
+      "geographic_group": "interior",
+      "request_latitude": -7.902222,
+      "request_longitude": -78.565556,
+      "response_coordinates": [
+        -78.566,
+        -7.902,
+        1872.38
+      ],
+      "reference_native_grid_center_approx": [
+        -8.0,
+        -78.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-78.565556&latitude=-7.902222&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/otuzco.json",
+      "raw_sha256": "3351b4dd7a1729b2a95434be037cf6c220fce6e2582f643840c566a748e29184",
+      "raw_values_sha256": "8712cb1baa3bec479b4d362e439d39918ef49a9cef7d70dcfa1f39785c6d2c06",
+      "tmax_series_sha256": "7349eccc02719125854ad3ee1bc84285838be5b037c65607f92413f38ef9a5ca",
+      "included": false,
+      "excluded_duplicate_of": "trujillo",
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    },
+    {
+      "site_id": "tayabamba",
+      "name": "Tayabamba",
+      "geographic_group": "interior",
+      "request_latitude": -8.275,
+      "request_longitude": -77.296111,
+      "response_coordinates": [
+        -77.296,
+        -8.275,
+        3490.2
+      ],
+      "reference_native_grid_center_approx": [
+        -8.5,
+        -77.5
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-77.296111&latitude=-8.275000&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/tayabamba.json",
+      "raw_sha256": "e4d7f8911268b7b7b2730f3425697e9ad235c655e7b1f9e1b1d6a899815210c1",
+      "raw_values_sha256": "ddcbd241d8c985572ac34ed6a4f5cbe685d32e1573782206d0818650d62cb9c5",
+      "tmax_series_sha256": "ded9536c70fe61a3e5a3b2aec51d8c74416f895da40f89cc6899e0163e245b23",
+      "included": true,
+      "excluded_duplicate_of": null,
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    },
+    {
+      "site_id": "trujillo",
+      "name": "Trujillo",
+      "geographic_group": "costa",
+      "request_latitude": -8.1,
+      "request_longitude": -79.030556,
+      "response_coordinates": [
+        -79.031,
+        -8.1,
+        1872.38
+      ],
+      "reference_native_grid_center_approx": [
+        -8.0,
+        -78.75
+      ],
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CRH2M%2CWS2M&community=AG&longitude=-79.030556&latitude=-8.100000&start=20150101&end=20241231&format=JSON&time-standard=UTC",
+      "raw_path": "data/raw/trujillo.json",
+      "raw_sha256": "2f7f29e6768599317c57bc958a670b9e0e6902955ab05bd65fc5ddb92cfe3809",
+      "raw_values_sha256": "8712cb1baa3bec479b4d362e439d39918ef49a9cef7d70dcfa1f39785c6d2c06",
+      "tmax_series_sha256": "7349eccc02719125854ad3ee1bc84285838be5b037c65607f92413f38ef9a5ca",
+      "included": true,
+      "excluded_duplicate_of": null,
+      "source_header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20241231"
+      },
+      "source_parameters": {
+        "T2M_MAX": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Maximum"
+        },
+        "T2M_MIN": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters Minimum"
+        },
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        }
+      },
+      "source_messages": [],
+      "rows": 3653,
+      "quality_flags": {
+        "tmax": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "tmin": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "precip": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "humidity": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        },
+        "wind": {
+          "fill": 0,
+          "invalid": 0,
+          "inconsistent": 0
+        }
+      }
+    }
+  ]
+}

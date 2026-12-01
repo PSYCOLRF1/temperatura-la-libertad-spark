@@ -1,0 +1,110 @@
+{
+  "source_sha256": "3e1bdfc3950101b52bc219fc5a44be7648e4d1c9f78ccaee96c5242248017ced",
+  "utc_run": "2026-11-28T14:20:31.525545+00:00",
+  "spark_version": "4.0.0",
+  "python": "3.10.11",
+  "master": "spark://127.0.0.1:2749",
+  "application_id": "app-20261128091911-0000",
+  "shuffle_partitions": 4,
+  "selection": "minimum validation RMSE, then MAE, then model name; fixed train fit",
+  "winner": "lineal",
+  "seed_tree": 642,
+  "raw": {
+    "n": 18265,
+    "keys": 18265,
+    "first": "2015-01-01",
+    "last": "2024-12-31",
+    "missing_latitude": 0,
+    "missing_longitude": 0,
+    "missing_tmax": 0,
+    "missing_tmin": 0,
+    "missing_precip": 0,
+    "missing_humidity": 0,
+    "missing_wind": 0
+  },
+  "splits": [
+    {
+      "split": "train",
+      "n": 12750,
+      "first_target": "2015-01-08",
+      "last_target": "2021-12-31",
+      "sites": 5
+    },
+    {
+      "split": "validation",
+      "n": 1825,
+      "first_target": "2022-01-01",
+      "last_target": "2022-12-31",
+      "sites": 5
+    },
+    {
+      "split": "test",
+      "n": 3655,
+      "first_target": "2023-01-01",
+      "last_target": "2024-12-31",
+      "sites": 5
+    }
+  ],
+  "n_excluded_from_supervision": 35,
+  "metrics": [
+    {
+      "split": "validation",
+      "model": "persistencia",
+      "n": 1825,
+      "mae": 1.2757424657534249,
+      "rmse": 1.7261183787719336,
+      "r2": 0.8330605704423115,
+      "bias": 0.0022849315068493178
+    },
+    {
+      "split": "validation",
+      "model": "lineal",
+      "n": 1825,
+      "mae": 1.1360582091055178,
+      "rmse": 1.5041890220373715,
+      "r2": 0.8732282162168565,
+      "bias": 0.06958552889756948
+    },
+    {
+      "split": "validation",
+      "model": "arbol",
+      "n": 1825,
+      "mae": 1.1602874016332165,
+      "rmse": 1.538979871802579,
+      "r2": 0.8672961107421628,
+      "bias": 0.1207484702661751
+    },
+    {
+      "split": "test",
+      "model": "persistencia",
+      "n": 3655,
+      "mae": 1.2663201094391232,
+      "rmse": 1.7080603954888374,
+      "r2": 0.8573137395763455,
+      "bias": 0.004120383036935693
+    },
+    {
+      "split": "test",
+      "model": "lineal",
+      "n": 3655,
+      "mae": 1.1416425593400523,
+      "rmse": 1.495346858259441,
+      "r2": 0.8906397245675383,
+      "bias": -0.0688681226538853
+    },
+    {
+      "split": "test",
+      "model": "arbol",
+      "n": 3655,
+      "mae": 1.1890997860364738,
+      "rmse": 1.538967104485056,
+      "r2": 0.8841664453762615,
+      "bias": -0.14090756113807418
+    }
+  ],
+  "fit_seconds": {
+    "lineal": 4.8915281999998115,
+    "arbol": 10.531784499999958
+  },
+  "pipeline_seconds_excluding_session_and_export": 70.28674180000053
+}

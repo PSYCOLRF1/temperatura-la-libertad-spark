@@ -1,0 +1,9 @@
+{
+  "entorno": "Kaggle",
+  "cpu_os": 4,
+  "cpu_afinidad": 4,
+  "cpu_disponibles": 4,
+  "hilos_spark": 4,
+  "python": "3.13.18",
+  "pyspark": "4.0.4"
+}

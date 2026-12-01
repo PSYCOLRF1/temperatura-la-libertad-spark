@@ -1,0 +1,66 @@
+{
+  "training_site_q90": {
+    "cascas": 28.99,
+    "chepen": 29.73,
+    "huamachuco": 21.37,
+    "tayabamba": 18.86,
+    "trujillo": 26.8
+  },
+  "definition": "Prueba 2023–2024. Tmax observada >= percentil 90 empírico de etiquetas de entrenamiento por sitio (rango más cercano).",
+  "test_metrics": [
+    {
+      "group": "at_or_above_site_p90",
+      "model": "persistencia",
+      "n": 808,
+      "mae": 1.1221658415841584,
+      "rmse": 1.5655070272838916,
+      "bias": -0.8170420792079207,
+      "r2": 0.8709028676436659
+    },
+    {
+      "group": "at_or_above_site_p90",
+      "model": "lineal",
+      "n": 808,
+      "mae": 1.338011387861481,
+      "rmse": 1.5866613308972497,
+      "bias": -1.2975637501851183,
+      "r2": 0.8673903809237709
+    },
+    {
+      "group": "at_or_above_site_p90",
+      "model": "arbol",
+      "n": 808,
+      "mae": 1.4603033076174645,
+      "rmse": 1.7532455044413315,
+      "bias": -1.3920291374421463,
+      "r2": 0.8380831596273097
+    },
+    {
+      "group": "below_site_p90",
+      "model": "persistencia",
+      "n": 2847,
+      "mae": 1.3072321742184756,
+      "rmse": 1.7463995477554446,
+      "bias": 0.2371724622409554,
+      "r2": 0.8484200900101523
+    },
+    {
+      "group": "below_site_p90",
+      "model": "lineal",
+      "n": 2847,
+      "mae": 1.0859116097631942,
+      "rmse": 1.468396990927048,
+      "bias": 0.27984493215652434,
+      "r2": 0.8928378554773128
+    },
+    {
+      "group": "below_site_p90",
+      "model": "arbol",
+      "n": 2847,
+      "mae": 1.1121301880605552,
+      "rmse": 1.472483521743928,
+      "bias": 0.21417014650284255,
+      "r2": 0.8922405636364066
+    }
+  ]
+}

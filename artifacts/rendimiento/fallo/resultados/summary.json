@@ -1,0 +1,7 @@
+{
+  "fault_probe": {
+    "rows": 100000,
+    "checksum": 4999950000,
+    "expected": 4999950000
+  }
+}

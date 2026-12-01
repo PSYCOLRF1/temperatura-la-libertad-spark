@@ -1,0 +1,493 @@
+{
+  "features": [
+    "tmax",
+    "tmin",
+    "precip",
+    "humidity",
+    "wind",
+    "tmax_lag1",
+    "tmax_mean7",
+    "latitude",
+    "longitude",
+    "sin_year",
+    "cos_year"
+  ],
+  "linear_settings": {
+    "regParam": 0.01,
+    "elasticNetParam": 0.0,
+    "solver": "normal",
+    "standardization": true
+  },
+  "tree_settings": {
+    "maxDepth": 6,
+    "minInstancesPerNode": 20,
+    "maxBins": 32,
+    "seed": 642
+  },
+  "linear_intercept": -37.83740141340554,
+  "linear_coefficients": {
+    "tmax": 0.39304165535738267,
+    "tmin": 0.04106279012731761,
+    "precip": -0.027750783321466025,
+    "humidity": -0.007448570033454087,
+    "wind": -0.08129721294033092,
+    "tmax_lag1": 0.013081031348562833,
+    "tmax_mean7": 0.4222249850472683,
+    "latitude": 0.26034484602163743,
+    "longitude": -0.5608244542836452,
+    "sin_year": -0.04192201210511254,
+    "cos_year": -0.0633648526860968
+  },
+  "tree_depth": 6,
+  "tree_nodes": 125,
+  "tree_importance": {
+    "tmax": 0.11305119115456921,
+    "tmin": 0.0001254322549169612,
+    "precip": 0.0002746723295177641,
+    "humidity": 0.0018465948171313123,
+    "wind": 0.0012073842735971653,
+    "tmax_lag1": 7.44174193412771e-05,
+    "tmax_mean7": 0.021373006722164776,
+    "latitude": 0.0018195644487122072,
+    "longitude": 0.8592449021632866,
+    "sin_year": 0.000730003239129801,
+    "cos_year": 0.0002528311776330203
+  },
+  "tree": {
+    "feature": "longitude",
+    "threshold": -78.4331945,
+    "left": {
+      "feature": "tmax",
+      "threshold": 26.405,
+      "left": {
+        "feature": "tmax_mean7",
+        "threshold": 25.47357142857143,
+        "left": {
+          "feature": "tmax",
+          "threshold": 24.715,
+          "left": {
+            "feature": "tmax_mean7",
+            "threshold": 24.432142857142857,
+            "left": {
+              "feature": "tmax",
+              "threshold": 23.645,
+              "left": {
+                "value": 23.382811950790863
+              },
+              "right": {
+                "value": 24.0656495468278
+              }
+            },
+            "right": {
+              "feature": "wind",
+              "threshold": 1.2650000000000001,
+              "left": {
+                "value": 25.753200000000003
+              },
+              "right": {
+                "value": 24.417342342342348
+              }
+            }
+          },
+          "right": {
+            "feature": "tmax",
+            "threshold": 25.455,
+            "left": {
+              "feature": "tmax_mean7",
+              "threshold": 23.485714285714288,
+              "left": {
+                "value": 24.111818181818183
+              },
+              "right": {
+                "value": 24.81470731707317
+              }
+            },
+            "right": {
+              "feature": "cos_year",
+              "threshold": -0.09979229143722586,
+              "left": {
+                "value": 25.57310734463277
+              },
+              "right": {
+                "value": 25.102808510638297
+              }
+            }
+          }
+        },
+        "right": {
+          "feature": "longitude",
+          "threshold": -79.23,
+          "left": {
+            "feature": "sin_year",
+            "threshold": 0.09979197896785932,
+            "left": {
+              "feature": "precip",
+              "threshold": 3.325,
+              "left": {
+                "value": 26.38886075949367
+              },
+              "right": {
+                "value": 25.343600000000006
+              }
+            },
+            "right": {
+              "feature": "tmin",
+              "threshold": 19.305,
+              "left": {
+                "value": 27.053253012048195
+              },
+              "right": {
+                "value": 28.0237037037037
+              }
+            }
+          },
+          "right": {
+            "feature": "humidity",
+            "threshold": 71.815,
+            "left": {
+              "feature": "wind",
+              "threshold": 1.5950000000000002,
+              "left": {
+                "value": 26.41549783549784
+              },
+              "right": {
+                "value": 25.56708053691275
+              }
+            },
+            "right": {
+              "feature": "tmax",
+              "threshold": 24.275,
+              "left": {
+                "value": 24.522923076923075
+              },
+              "right": {
+                "value": 25.16590163934426
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "feature": "tmax",
+        "threshold": 28.215,
+        "left": {
+          "feature": "tmax_mean7",
+          "threshold": 27.460714285714282,
+          "left": {
+            "feature": "tmax",
+            "threshold": 27.285,
+            "left": {
+              "feature": "latitude",
+              "threshold": -7.353472,
+              "left": {
+                "value": 26.345511811023623
+              },
+              "right": {
+                "value": 26.800762195121955
+              }
+            },
+            "right": {
+              "feature": "tmax_mean7",
+              "threshold": 26.34357142857143,
+              "left": {
+                "value": 26.858113207547174
+              },
+              "right": {
+                "value": 27.29240740740741
+              }
+            }
+          },
+          "right": {
+            "feature": "tmax_mean7",
+            "threshold": 28.34142857142857,
+            "left": {
+              "feature": "wind",
+              "threshold": 1.1749999999999998,
+              "left": {
+                "value": 28.139454545454548
+              },
+              "right": {
+                "value": 27.506445578231297
+              }
+            },
+            "right": {
+              "feature": "tmin",
+              "threshold": 17.855,
+              "left": {
+                "value": 27.87182608695652
+              },
+              "right": {
+                "value": 28.376386554621853
+              }
+            }
+          }
+        },
+        "right": {
+          "feature": "tmax",
+          "threshold": 29.625,
+          "left": {
+            "feature": "tmax",
+            "threshold": 28.994999999999997,
+            "left": {
+              "feature": "tmax_mean7",
+              "threshold": 27.460714285714282,
+              "left": {
+                "value": 27.648607594936706
+              },
+              "right": {
+                "value": 28.3044375
+              }
+            },
+            "right": {
+              "feature": "tmax_lag1",
+              "threshold": 28.985,
+              "left": {
+                "value": 28.601603773584905
+              },
+              "right": {
+                "value": 29.04714285714286
+              }
+            }
+          },
+          "right": {
+            "feature": "wind",
+            "threshold": 1.835,
+            "left": {
+              "feature": "tmax_mean7",
+              "threshold": 28.71642857142857,
+              "left": {
+                "value": 28.76333333333333
+              },
+              "right": {
+                "value": 29.44223880597015
+              }
+            },
+            "right": {
+              "feature": "wind",
+              "threshold": 2.745,
+              "left": {
+                "value": 29.643175965665236
+              },
+              "right": {
+                "value": 30.04661290322581
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "feature": "tmax",
+      "threshold": 17.905,
+      "left": {
+        "feature": "tmax_mean7",
+        "threshold": 16.174285714285716,
+        "left": {
+          "feature": "tmax",
+          "threshold": 15.825,
+          "left": {
+            "feature": "tmax_mean7",
+            "threshold": 14.834285714285716,
+            "left": {
+              "feature": "tmax",
+              "threshold": 14.245000000000001,
+              "left": {
+                "value": 14.078562499999999
+              },
+              "right": {
+                "value": 15.036197183098594
+              }
+            },
+            "right": {
+              "feature": "tmax_mean7",
+              "threshold": 15.634999999999998,
+              "left": {
+                "value": 15.130232558139534
+              },
+              "right": {
+                "value": 15.64833333333333
+              }
+            }
+          },
+          "right": {
+            "feature": "humidity",
+            "threshold": 79.17,
+            "left": {
+              "feature": "tmax",
+              "threshold": 16.384999999999998,
+              "left": {
+                "value": 16.113561643835617
+              },
+              "right": {
+                "value": 16.728897637795274
+              }
+            },
+            "right": {
+              "feature": "tmax",
+              "threshold": 16.384999999999998,
+              "left": {
+                "value": 15.725161290322582
+              },
+              "right": {
+                "value": 16.124062499999997
+              }
+            }
+          }
+        },
+        "right": {
+          "feature": "latitude",
+          "threshold": -8.1875,
+          "left": {
+            "feature": "sin_year",
+            "threshold": -0.6258737786026953,
+            "left": {
+              "feature": "tmax",
+              "threshold": 15.825,
+              "left": {
+                "value": 16.47827160493827
+              },
+              "right": {
+                "value": 17.220744680851062
+              }
+            },
+            "right": {
+              "feature": "tmax_mean7",
+              "threshold": 17.42,
+              "left": {
+                "value": 16.26599552572707
+              },
+              "right": {
+                "value": 16.854774774774775
+              }
+            }
+          },
+          "right": {
+            "feature": "tmax_mean7",
+            "threshold": 18.705,
+            "left": {
+              "feature": "humidity",
+              "threshold": 79.17,
+              "left": {
+                "value": 17.653579545454548
+              },
+              "right": {
+                "value": 16.866212121212122
+              }
+            },
+            "right": {
+              "feature": "wind",
+              "threshold": 1.665,
+              "left": {
+                "value": 18.245697674418604
+              },
+              "right": {
+                "value": 19.01072289156628
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "feature": "tmax",
+        "threshold": 20.265,
+        "left": {
+          "feature": "tmax_mean7",
+          "threshold": 17.79714285714286,
+          "left": {
+            "feature": "humidity",
+            "threshold": 65.765,
+            "left": {
+              "value": 19.11103448275862
+            },
+            "right": {
+              "feature": "latitude",
+              "threshold": -8.1875,
+              "left": {
+                "value": 17.437470817120623
+              },
+              "right": {
+                "value": 18.00888888888889
+              }
+            }
+          },
+          "right": {
+            "feature": "humidity",
+            "threshold": 70.275,
+            "left": {
+              "feature": "tmax_mean7",
+              "threshold": 18.705,
+              "left": {
+                "value": 18.838951612903227
+              },
+              "right": {
+                "value": 19.5801
+              }
+            },
+            "right": {
+              "feature": "precip",
+              "threshold": 3.325,
+              "left": {
+                "value": 18.609187620889745
+              },
+              "right": {
+                "value": 17.645666666666664
+              }
+            }
+          }
+        },
+        "right": {
+          "feature": "tmax_mean7",
+          "threshold": 19.270714285714284,
+          "left": {
+            "feature": "cos_year",
+            "threshold": 0.8229646918601154,
+            "left": {
+              "feature": "sin_year",
+              "threshold": 0.7089897451379381,
+              "left": {
+                "value": 20.09564356435644
+              },
+              "right": {
+                "value": 19.346000000000004
+              }
+            },
+            "right": {
+              "feature": "sin_year",
+              "threshold": -0.09123040718561093,
+              "left": {
+                "value": 19.20333333333333
+              },
+              "right": {
+                "value": 18.34875
+              }
+            }
+          },
+          "right": {
+            "feature": "tmax",
+            "threshold": 21.925,
+            "left": {
+              "feature": "wind",
+              "threshold": 1.725,
+              "left": {
+                "value": 19.95220779220779
+              },
+              "right": {
+                "value": 20.599235474006118
+              }
+            },
+            "right": {
+              "feature": "wind",
+              "threshold": 1.775,
+              "left": {
+                "value": 20.523333333333333
+              },
+              "right": {
+                "value": 21.8169014084507
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

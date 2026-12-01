@@ -1,0 +1,27 @@
+# Entornos y cachés locales
+/.venv/
+/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Temporales de Spark y compilación
+/spark-warehouse/
+/metastore_db/
+/derby.log
+/build/
+/dist/
+
+# Secretos y archivos locales del sistema
+.env
+.env.*
+!.env.example
+/.aws/
+*.pem
+*.key
+Thumbs.db
+.DS_Store
+~$*
