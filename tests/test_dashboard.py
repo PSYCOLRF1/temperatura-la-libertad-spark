@@ -70,6 +70,16 @@ createWorkbook(rows, "Chepén", "Árbol CART", "Últimos 30 días", 4).arrayBuff
                     row["group"] == "at_or_above_site_p90")
         self.assertEqual(warm["n"], 808)
 
+    def test_map_uses_only_audited_cells(self):
+        data = dashboard_data(ROOT / "artifacts/modelo_cluster/resultados")
+        manifest = json.loads((ROOT / "data/manifest.json").read_bytes())
+        expected = {
+            site["site_id"]: [site["request_latitude"], site["request_longitude"]]
+            for site in manifest["sites"] if site["included"]
+        }
+        self.assertEqual(data["locations"], expected)
+        self.assertEqual(data["locations"].keys(), data["points"].keys())
+
     def test_cloud_cannot_mix_different_checksums(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
