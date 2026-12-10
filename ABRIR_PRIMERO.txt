@@ -1,0 +1,34 @@
+TEMPERATURA MÁXIMA EN LA LIBERTAD — DEMOSTRACIÓN TÉCNICA
+
+Extrae todo el ZIP o copia completa la carpeta del USB. Puedes usar cualquier letra de unidad.
+
+MOSTRAR CÓMO FUNCIONA
+1. Abre entrega\Dashboard_Temperatura.html en Chrome o Edge. Funciona sin Internet.
+2. Selecciona Chepén en el mapa, Últimos 30 días y Árbol CART.
+3. Descarga el Excel del filtro. Revisa Resumen y Datos diarios. El ejemplo está en entrega.
+
+CORRER EL PROGRAMA
+En Windows, abre PowerShell en esta carpeta y ejecuta:
+
+  .\ejecutar_demo.cmd
+
+El comando muestra el progreso y al final imprime la ruta del nuevo dashboard. Usa local[2], con dos hilos de Spark.
+Para ejecutar el ensayo con dos workers Standalone en este mismo equipo:
+
+  .\ejecutar_demo.cmd --standalone
+
+Para verificar la prueba guardada con Python, sin arrancar Spark:
+
+  .\ejecutar_demo.cmd --verificar
+
+Necesitas Python 3.10 o superior y Java 17 compatible en el PATH, y las dependencias de requirements-demo.txt.
+Con Internet, puedes instalar las dependencias en un entorno Python preparado con:
+
+  python -m pip install -r requirements-demo.txt
+
+Los archivos de instalación no vienen en el ZIP. Si hay dudas sobre el equipo del aula, abre primero el HTML de respaldo.
+
+Cuaderno para Kaggle y Colab: notebooks\Temperatura_La_Libertad_Nube.ipynb
+Datos completos: data\processed\weather_daily.csv
+Procedencia, requisitos y evidencias: docs\validacion_tecnica_usb.md
+GitHub: https://github.com/PSYCOLRF1/temperatura-la-libertad-spark

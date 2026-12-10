@@ -10,6 +10,22 @@ Se consolidaron **18.265 registros** de NASA POWER de 2015 a 2024. El ajuste us�
 
 En Spark Standalone se registraron 201 tareas exitosas en 51 etapas, con dos ejecutores JVM en un equipo Windows. En Kaggle se usó Spark local con cuatro CPU lógicas. Los tiempos para hasta 12 millones de filas corresponden a una agregación de carga sintética. [Arquitectura](artifacts/figuras/arquitectura.png), [mediciones de Windows](artifacts/figuras/rendimiento.png) y [mediciones de Kaggle](artifacts/kaggle/rendimiento_kaggle.json).
 
+## Demostración en Windows
+
+Abre `entrega/Dashboard_Temperatura.html` en Chrome o Edge para usar el mapa sin conexión.
+Para entrenar localmente, instala Python 3.10 o superior, Java 17 compatible y ejecuta:
+
+```powershell
+python -m pip install -r requirements-demo.txt
+.\ejecutar_demo.cmd
+```
+
+Usa `.\ejecutar_demo.cmd --verificar` para validar las salidas sin arrancar Spark o
+`.\ejecutar_demo.cmd --standalone` para el ensayo con dos workers en una máquina.
+El [notebook de nube](notebooks/Temperatura_La_Libertad_Nube.ipynb) es importable en Kaggle y Google Colab.
+[Abrir el notebook en Colab](https://colab.research.google.com/github/PSYCOLRF1/temperatura-la-libertad-spark/blob/main/notebooks/Temperatura_La_Libertad_Nube.ipynb).
+Consulta [la validación técnica](docs/validacion_tecnica_usb.md) para ver procedencia, conteos y rúbrica.
+
 ## Reproducción
 
 Se usaron Python 3.10 y Java 17 en Windows. Instala las dependencias en un entorno virtual. El verificador puede revisar las salidas incluidas usando solo Python. El comando de modelado requiere Spark y Java.

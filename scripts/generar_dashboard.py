@@ -50,8 +50,19 @@ def dashboard_data(model, kaggle=None):
     metrics = [row for row in results["metrics"] if row["split"] == "test"]
     if sum(len(rows) for rows in points.values()) != metrics[0]["n"]:
         raise ValueError("Las predicciones y el resumen de prueba no coinciden.")
+    locations = {}
+    with (ROOT / "data/processed/weather_daily.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            site = row["site_id"]
+            if site in points and site not in locations:
+                locations[site] = [float(row["latitude"]), float(row["longitude"])]
+            if locations.keys() == points.keys():
+                break
+    if locations.keys() != points.keys():
+        raise ValueError("Faltan coordenadas de las celdas evaluadas.")
     fault = read_json(ROOT / "artifacts/rendimiento/fallo/resultados/summary.json")
     trace = ROOT / "artifacts/modelo_cluster/events.jsonl"
+    reference_model = read_json(ROOT / "artifacts/modelo_cluster/resultados/summary.json")
     executor_tasks = {}
     stages = 0
     for line in trace.read_text(encoding="utf-8").splitlines():
@@ -69,11 +80,12 @@ def dashboard_data(model, kaggle=None):
         cloud = (benchmark_rows(read_json(archive)) if archive.is_file()
                  else benchmarks({p.parent.name: p for p in sorted(kaggle.glob("local*/summary.json"))}))
     return {
-        "points": points, "metrics": metrics, "regimes": regimes["test_metrics"],
+        "points": points, "locations": locations, "metrics": metrics, "regimes": regimes["test_metrics"],
         "thresholds": regimes["training_site_q90"], "winner": results["winner"],
         "rows": results["raw"]["n"], "windows": benchmarks({k: reference / v for k, v in WINDOWS_BENCH.items()}),
         "cloud": cloud, "runtime": runtime, "tasks": executor_tasks, "stages": stages,
-        "fault": fault["fault_probe"], "version": results["spark_version"],
+        "fault": fault["fault_probe"], "version": reference_model["spark_version"],
+        "prediction_run": {k: results[k] for k in ("utc_run", "master", "spark_version", "source_sha256")},
     }
 
 
