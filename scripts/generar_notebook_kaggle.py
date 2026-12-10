@@ -1,4 +1,4 @@
-"""Empaqueta el código y el CSV auditados en un notebook autónomo para Kaggle."""
+"""Empaqueta el código y el CSV auditados para Kaggle y Google Colab."""
 
 import argparse
 import base64
@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    "data/processed/weather_daily.csv",
+    "data/processed/weather_daily.csv", "data/manifest.json",
     "dashboard/plantilla.html.in", "dashboard/exportar_excel.js",
     "src/__init__.py", "src/pronostico.py", "src/verificar_resultados.py", "src/errores.py",
     "scripts/generar_dashboard.py", "scripts/medir_spark.py", "scripts/trazas_spark.py",
@@ -34,6 +34,9 @@ def embedded_project():
         fault_path = "artifacts/rendimiento/fallo/resultados/summary.json"
         fault = json.loads((ROOT / fault_path).read_bytes())
         archive.writestr(fault_path, json.dumps({"fault_probe": fault["fault_probe"]}))
+        model_path = "artifacts/modelo_cluster/resultados/summary.json"
+        model = json.loads((ROOT / model_path).read_bytes())
+        archive.writestr(model_path, json.dumps({"spark_version": model["spark_version"]}))
         trace = "artifacts/modelo_cluster/events.jsonl"
         evidence = [json.loads(row) for row in (ROOT / trace).read_bytes().splitlines()]
         projection = [
@@ -59,9 +62,9 @@ def notebook():
 
 Predicción retrospectiva de la máxima del día siguiente. Entrenamiento hasta 2021, validación en 2022 y prueba reservada de 2023–2024. El cuaderno incluye el CSV auditado de 18.265 filas (NASA POWER, 2015–2024) y el código de reproducción.
 
-Ejecutar con **Accelerator: None (CPU)**. La sesión registra los CPU lógicos detectados y compara Spark local con 1, 2 y hasta 4 hilos de tareas. El experimento Standalone de referencia se identifica por separado en el dashboard.
+Ejecutar con **CPU** en Kaggle o Google Colab. La sesión registra los CPU lógicos detectados y usa hasta 4 hilos de tareas en Spark local. El dashboard identifica por separado el experimento Standalone de referencia.
 
-La última celda genera el dashboard con las predicciones de la sesión en Kaggle. El archivo de **Output** se puede abrir en Chrome o Edge para usarlo sin conexión. El panel exporta las predicciones filtradas como Excel. La sección de rendimiento muestra la medición de referencia de Kaggle. Activa `REPETIR_BENCHMARK` para medir nuevamente.
+La última celda genera el dashboard y empaqueta los resultados. En Kaggle, usa **Output**. En Colab, usa el enlace de archivos de la última celda. El HTML descargado funciona sin conexión. Activa `REPETIR_BENCHMARK` para medir la agregación en la sesión actual.
 
 [Fuente NASA POWER](https://power.larc.nasa.gov/docs/services/api/temporal/daily/) · [Spark en modo local y Standalone](https://spark.apache.org/docs/4.0.0/submitting-applications.html#master-urls)
 """),
@@ -74,17 +77,19 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tempfile
 from zipfile import ZipFile
 
 kaggle = Path("/kaggle/working").is_dir()
+colab = bool(os.environ.get("COLAB_RELEASE_TAG")) or Path("/content").is_dir()
 local_temp = Path.cwd() / ".cache"
 if not kaggle:
     local_temp.mkdir(exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix="tmax-", dir=None if kaggle else local_temp))
-output = Path("/kaggle/working") if kaggle else work / "salidas"
+output = Path("/kaggle/working") if kaggle else Path("/content/temperatura_salidas") if colab else work / "salidas"
 output.mkdir(exist_ok=True)
 def run(*args, display_output=True):
     result = subprocess.run([sys.executable, *map(str, args)], cwd=work, text=True,
@@ -96,6 +101,9 @@ def run(*args, display_output=True):
     result.check_returncode()
 
 java_info = subprocess.run(["java", "-version"], capture_output=True, text=True, check=True)
+major = re.search(r'version "(\d+)', java_info.stderr + java_info.stdout)
+if not major or int(major.group(1)) < 17:
+    raise RuntimeError("Configura Java 17 o superior para ejecutar Spark 4.0 en esta sesión.")
 print(java_info.stderr.splitlines()[0])
 def version(package):
     try:
@@ -123,7 +131,7 @@ if cpu_quota.is_file():
 available = min(caps)
 threads = min(4, available)
 runtime = {
-    "entorno": "Kaggle" if kaggle else "Prueba local", "cpu_os": logical,
+    "entorno": "Kaggle" if kaggle else "Google Colab" if colab else "Prueba local", "cpu_os": logical,
     "cpu_afinidad": affinity, "cpu_disponibles": available, "hilos_spark": threads,
     "python": platform.python_version(), "pyspark": version("pyspark"),
 }
@@ -150,7 +158,7 @@ run("-m", "src.pronostico", "--master", f"local[{threads}]", "--output", result)
 run("-m", "src.verificar_resultados", "--output", result)
 run("-m", "src.errores", "--output", result, display_output=False)
 summary = json.loads((result / "summary.json").read_text(encoding="utf-8"))
-(output / "metricas_kaggle.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+(output / "metricas_modelo.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 """),
         cell("code", "rendimiento", r"""
 from statistics import median
@@ -179,19 +187,32 @@ for mode, measured in outcome.items():
     print(mode, "· medianas (s):", [round(median(row["seconds"]), 3) for row in measured])
 (bench / "recursos.json").write_text(json.dumps(measured_resources), encoding="utf-8")
 (bench / "rendimiento_kaggle.json").write_text(json.dumps(outcome), encoding="utf-8")
-(output / "rendimiento_kaggle.json").write_text(json.dumps(outcome, indent=2), encoding="utf-8")
+(output / "rendimiento_agregacion.json").write_text(json.dumps(outcome, indent=2), encoding="utf-8")
 """),
         cell("code", "dashboard", r"""
 from html import escape
+from zipfile import ZIP_DEFLATED
 
 dashboard = output / "Dashboard_Temperatura.html"
 run("scripts/generar_dashboard.py", "--model", result, "--kaggle", bench, "--output", dashboard)
-print("Dashboard generado con las predicciones de esta ejecución. Archivo en Output:", dashboard.name)
+delivery = output / "Resultados_Temperatura.zip"
+with ZipFile(delivery, "w", ZIP_DEFLATED) as archive:
+    for path in sorted(result.iterdir()):
+        if path.is_file():
+            archive.write(path, "resultados/" + path.name)
+    for name in (dashboard.name, "recursos.json", "rendimiento_agregacion.json", "metricas_modelo.json"):
+        archive.write(output / name, name)
+print("Dashboard y resultados generados en:", output)
 try:
-    from IPython.display import HTML, display
+    from IPython.display import FileLink, HTML, display
 except ImportError:
     pass
 else:
+    if colab:
+        from google.colab import files
+        files.download(str(delivery))
+    elif not kaggle:
+        display(FileLink(str(delivery)))
     document = escape(dashboard.read_text(encoding="utf-8"), quote=True)
     display(HTML(f'<iframe title="Dashboard de temperatura" sandbox="allow-scripts allow-downloads" '
                  f'width="100%" height="970" srcdoc="{document}"></iframe>'))
